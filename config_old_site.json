@@ -1,0 +1,92 @@
+{
+  "_说明": "旧网站配置 - mygamevnl.com",
+  
+  "base_origin": "https://newplatform.mygamevnl.com",
+  "frame_selector": "",
+  "open_menu": { "by_text": "", "by_selector": "" },
+  "download_dir": "",
+  "selectors": { "platform_select_index": 0, "channel_select_index": 1 },
+
+  "timeouts": {
+    "_说明": "超时设置（毫秒）",
+    "download_with_modal": 8000,
+    "download_no_modal": 6000
+  },
+
+  "force_routes": {
+    "first_login_return": "#/HouseholdRetentionRate",
+    "first_recharge_return": "#/UserKeepFirstPay"
+  },
+
+  "date_open_strategy": [
+    { "type": "click_input", "query": ".el-date-editor input.el-input__inner" },
+    { "type": "click_icon",  "query": ".el-date-editor .el-range__icon, .el-icon-date" },
+    { "type": "click_any",   "query": ".el-date-editor, .el-date-editor--daterange" },
+    { "type": "click_input", "query": ".vxe-input--inner, .vxe-input input" },
+    { "type": "click_any",   "query": ".ant-picker, .ant-picker-range" },
+    { "type": "click_any",   "query": ".mx-datepicker, .mx-input" }
+  ],
+
+  "menus": {
+    "ops": ["数据统计", "运营统计"],
+    "first_login_return": ["数据统计", "用户留存率(首充复登)"],
+    "first_recharge_return": ["数据统计", "用户留存率(首充复充)"],
+    "first_recharge_recharge": ["数据统计", "用户留存率(首充复充)"],
+    "ltv": ["数据统计", "LTV"],
+    "promotion": ["数据统计", "推广渠道统计"],
+    "gift_type": ["数据统计", "赠送类型统计"],
+    "daily_channel": ["数据统计", "每日渠道统计"]
+  },
+
+  "menu_modes": {
+    "ops": { "manual_platform": false },
+    "first_login_return": { "manual_platform": true },
+    "first_recharge_return": { "manual_platform": true },
+    "first_recharge_recharge": { "manual_platform": true },
+    "ltv": { "manual_platform": true },
+    "promotion": { "manual_platform": true },
+    "gift_type": { "manual_platform": true },
+    "daily_channel": { "manual_platform": true }
+  },
+
+  "manual_platform_targets": [
+    "全平台",
+    "2 | FB",
+    "12 | ORGANIC",
+    "1102 | TL_333_XXX_AAA_DP",
+    "1103 | TL_333_XXX_AAA_JG",
+    "1104 | TL_111_KKK_BBB_A8",
+    "1105 | TL_111_KKK_BBB_TF",
+    "1106 | TL_111_KKK_BBB_XN",
+    "1107 | TL_333_XXX_AAA_A81",
+    "1108 | TL_111_KKK_BBB_A82",
+    "1109 | TL_222_III_AAA_HZ",
+    "1110 | TL_111_GGG_AAA_A8",
+    "1111 | TL_111_KKK_BBB_OK",
+    "1112 | TL_111_QQQ_AAA_A8SEO",
+    "1113 | TL_333_XXX_AAA_DX2"
+  ],
+
+  "skip_platform_targets": [
+    "2 | FB",
+    "12 | ORGANIC",
+    "1111 | TL_111_KKK_BBB_OK",
+    "1112 | TL_111_QQQ_AAA_A8SEO"
+  ],
+
+  "buttons": {
+    "export_any_regex": "(导出|导出本页数据|导出渠道质量|导出用户质量|导出经济效益|Export|下载|Download)",
+    "confirm_any_regex": "(导出|确认导出|确定|开始导出|OK|Yes)",
+    "promotion_buttons": [
+      { "text_regex": "渠道质量|导出渠道质量", "filename": "推广渠道统计-渠道质量_{date}.csv" },
+      { "text_regex": "用户质量|导出用户质量", "filename": "推广渠道统计-用户质量_{date}.csv" },
+      { "text_regex": "统计|经济效益|导出经济效益", "filename": "推广渠道统计-经济效益_{date}.csv" }
+    ],
+    "daily_channel_buttons": [
+      { "text_regex": "导出渠道质量|渠道质量", "filename": "每日渠道统计-渠道质量_{date}.csv" },
+      { "text_regex": "导出用户质量|用户质量", "filename": "每日渠道统计-用户质量_{date}.csv" },
+      { "text_regex": "导出经济效益|经济效益", "filename": "每日渠道统计-经济效益_{date}.csv" }
+    ]
+  }
+}
+

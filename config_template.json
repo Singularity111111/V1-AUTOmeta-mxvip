@@ -1,0 +1,100 @@
+{
+  "_comment": "配置模板 - 复制此文件并修改相应的值以适配新网站",
+  
+  "base_origin": "https://your-website-url.com",
+  "frame_selector": "",
+  "open_menu": { "by_text": "", "by_selector": "" },
+  "download_dir": "",
+  "selectors": { 
+    "platform_select_index": 0, 
+    "channel_select_index": 1 
+  },
+
+  "timeouts": {
+    "_说明": "超时设置（毫秒）- 控制无数据时的等待时间",
+    "download_with_modal": 8000,
+    "download_no_modal": 6000,
+    "_推荐值": "网速快: 5000/4000, 网速慢: 10000/8000, 默认: 8000/6000"
+  },
+
+  "force_routes": {
+    "_comment": "可选配置：直接跳转到指定路由，跳过菜单点击",
+    "first_login_return": "#/YourRoute1",
+    "first_recharge_return": "#/YourRoute2",
+    "first_recharge_recharge": "#/YourRoute3",
+    "ltv": "#/YourRoute4",
+    "promotion": "#/YourRoute5",
+    "gift_type": "#/YourRoute6",
+    "ops": "#/YourRoute7",
+    "daily_channel": "#/YourRoute8"
+  },
+
+  "date_open_strategy": [
+    { "type": "click_input", "query": ".el-date-editor input.el-input__inner" },
+    { "type": "click_icon",  "query": ".el-date-editor .el-range__icon, .el-icon-date" },
+    { "type": "click_any",   "query": ".el-date-editor, .el-date-editor--daterange" },
+    { "type": "click_input", "query": ".vxe-input--inner, .vxe-input input" },
+    { "type": "click_any",   "query": ".ant-picker, .ant-picker-range" },
+    { "type": "click_any",   "query": ".mx-datepicker, .mx-input" }
+  ],
+
+  "menus": {
+    "_comment": "菜单路径配置，按层级依次点击",
+    "ops": ["数据统计", "运营统计"],
+    "first_login_return": ["数据统计", "用户留存率(首充复登)"],
+    "first_recharge_return": ["数据统计", "用户留存率(首充复充)"],
+    "first_recharge_recharge": ["数据统计", "用户留存率(首充复充)"],
+    "ltv": ["数据统计", "LTV"],
+    "promotion": ["数据统计", "推广渠道统计"],
+    "gift_type": ["数据统计", "赠送类型统计"],
+    "daily_channel": ["数据统计", "每日渠道统计"]
+  },
+
+  "menu_modes": {
+    "_comment": "manual_platform: true 表示需要手动选择平台",
+    "ops": { "manual_platform": false },
+    "first_login_return": { "manual_platform": true },
+    "first_recharge_return": { "manual_platform": true },
+    "first_recharge_recharge": { "manual_platform": true },
+    "ltv": { "manual_platform": true },
+    "promotion": { "manual_platform": true },
+    "gift_type": { "manual_platform": true },
+    "daily_channel": { "manual_platform": true }
+  },
+
+  "_comment_manual_platform": "需要遍历的平台列表 - 不同网站的平台不同，请根据实际情况修改",
+  "_example_platforms": {
+    "旧网站_mygamevnl": ["全平台", "2 | FB", "12 | ORGANIC", "1102 | TL_333_XXX_AAA_DP"],
+    "新网站_mygamemxvip": ["全平台", "1145 | A8_111_KKK_BBB_YT", "1146 | A8_111_KKK_BBB_DUDU"]
+  },
+  "manual_platform_targets": [
+    "全平台",
+    "平台1",
+    "平台2",
+    "平台3"
+  ],
+
+  "_comment_skip_platform": "需要跳过的平台列表 - 可选配置",
+  "skip_platform_targets": [
+  ],
+
+  "buttons": {
+    "export_any_regex": "(导出|导出本页数据|Export|下载|Download)",
+    "confirm_any_regex": "(导出|确认导出|确定|开始导出|OK|Yes)",
+    "promotion_buttons": [
+      { "text_regex": "渠道质量|导出渠道质量", "filename": "推广渠道统计-渠道质量_{date}.csv" },
+      { "text_regex": "用户质量|导出用户质量", "filename": "推广渠道统计-用户质量_{date}.csv" },
+      { "text_regex": "统计|经济效益|导出经济效益", "filename": "推广渠道统计-经济效益_{date}.csv" }
+    ],
+    "gift_type_buttons": [
+      { "text_regex": "导出", "filename": "赠送类型统计_{date}.csv" }
+    ],
+    "daily_channel_buttons": [
+      { "text_regex": "导出渠道质量|渠道质量", "filename": "每日渠道统计-渠道质量_{date}.csv" },
+      { "text_regex": "导出用户质量|用户质量", "filename": "每日渠道统计-用户质量_{date}.csv" },
+      { "text_regex": "导出经济效益|经济效益", "filename": "每日渠道统计-经济效益_{date}.csv" }
+    ]
+  }
+}
+
+

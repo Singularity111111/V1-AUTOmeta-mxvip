@@ -1,0 +1,279 @@
+═══════════════════════════════════════════════════
+   爬虫系统 - 快速切换网站指南
+═══════════════════════════════════════════════════
+
+📌 重要更新
+───────────────────────────────────────────────────
+✓ 路由配置已移到 config.json 中
+✓ 支持多网站配置
+✓ 无需修改代码，只需调整配置文件
+✓ 容错机制已启用：无数据时自动跳过，不中断流程
+✓ 性能优化：等待时间缩短68%（25秒→8秒）⚡
+✓ 执行顺序优化：运营统计优先，LTV最后
+
+═══════════════════════════════════════════════════
+方法一：相同结构的网站（最简单）
+═══════════════════════════════════════════════────
+
+如果新网站的页面结构完全相同，只是网址和平台列表不同：
+
+1️⃣ 打开 config.json
+
+2️⃣ 修改第 2 行的网址：
+   "base_origin": "https://新网站地址.com"
+
+3️⃣ 修改平台列表（第 44-54 行）：
+   "manual_platform_targets": [
+     "全平台",
+     "新平台1",
+     "新平台2"
+   ]
+   
+   ⚠️ 重要：不同网站的平台列表不同！
+   平台名称必须与网站下拉框中的文本完全匹配。
+
+4️⃣ 保存并运行
+
+示例：
+  原来：  "base_origin": "https://newplatform.mygamevnl.com"
+  改为：  "base_origin": "https://testplatform.example.com"
+
+运行命令：
+  python scripts/main.py --config config.json --tasks ops,ltv
+
+
+═══════════════════════════════════════════════════
+方法二：创建独立配置文件（推荐）
+═══════════════════════════════════════════════════
+
+为不同网站创建独立配置文件，方便管理和切换：
+
+1️⃣ 复制示例配置文件
+   copy config_site2_example.json config_网站B.json
+
+2️⃣ 修改 config_网站B.json 中的关键配置：
+   
+   ① 网址（必须）：
+      "base_origin": "https://website-b.com"
+   
+   ② 路由哈希（可选，如果知道的话）：
+      "force_routes": {
+        "ops": "#/Dashboard",
+        "ltv": "#/UserLTV"
+      }
+   
+   ③ 菜单路径（如果路由不同）：
+      "menus": {
+        "ops": ["数据中心", "运营看板"]
+      }
+   
+   ④ 平台列表：
+      "manual_platform_targets": [
+        "全平台",
+        "Facebook",
+        "Google"
+      ]
+
+3️⃣ 运行时指定配置文件
+   python scripts/main.py --config config_网站B.json --tasks ops,ltv
+
+
+═══════════════════════════════════════════════════
+⚠️  平台配置特别说明
+═══════════════════════════════════════════════════
+
+不同网站的平台列表（渠道）是不同的！
+
+【旧网站 mygamevnl.com 的平台】
+────────────────────────────────────────
+  全平台
+  2 | FB
+  12 | ORGANIC
+  1102 | TL_333_XXX_AAA_DP
+  1103 | TL_333_XXX_AAA_JG
+  ...
+
+【新网站 mygamemxvip.com 的平台】
+────────────────────────────────────────
+  全平台
+  1145 | A8_111_KKK_BBB_YT
+  1146 | A8_111_KKK_BBB_DUDU
+  1147 | A8_111_KKK_BBB_R1
+  1148 | A8_111_KKK_BBB_GZ
+  ...
+
+切换网站时，必须同时修改：
+  ① base_origin（网址）
+  ② manual_platform_targets（平台列表）
+
+详细说明请查看：平台配置对比说明.txt
+
+
+═══════════════════════════════════════════════════
+配置文件说明
+═══════════════════════════════════════════════════
+
+文件名                         用途
+───────────────────────────────────────────────────
+config.json                   当前使用的配置（新网站）
+config_old_site.json          旧网站配置备份
+config_template.json          完整配置模板（带注释）
+config_site2_example.json     示例配置（网站B）
+README_CONFIG.md              详细使用说明文档
+平台配置对比说明.txt           不同网站平台配置对比
+
+
+═══════════════════════════════════════════════════
+常见场景示例
+═══════════════════════════════════════════════════
+
+场景1：测试环境 vs 生产环境
+────────────────────────────────────────
+创建两个配置：
+  • config_prod.json  → "base_origin": "https://prod.example.com"
+  • config_test.json  → "base_origin": "https://test.example.com"
+
+运行：
+  python scripts/main.py --config config_prod.json --tasks ops,ltv
+  python scripts/main.py --config config_test.json --tasks ops,ltv
+
+
+场景2：完全不同的两个网站
+────────────────────────────────────────
+网站A（当前）：
+  • config.json
+  • 网址：https://newplatform.mygamevnl.com
+  • 路由：#/HouseholdRetentionRate, #/UserKeepFirstPay
+
+网站B（新网站）：
+  • config_siteB.json
+  • 网址：https://different-site.com
+  • 路由：#/Dashboard, #/Analytics
+  • 菜单：["数据中心", "报表"]
+
+运行：
+  python scripts/main.py --config config_siteB.json --tasks ops,ltv
+
+
+═══════════════════════════════════════════════════
+如何获取路由哈希（force_routes）
+═══════════════════════════════════════════════════
+
+1. 手动打开浏览器，访问目标网站
+2. 点击菜单进入目标页面
+3. 查看浏览器地址栏
+4. 复制 # 后面的部分
+
+示例：
+  浏览器地址栏：https://example.com/#/Dashboard/Statistics
+  配置为：       "#/Dashboard/Statistics"
+
+如果不知道路由，可以删除 force_routes 配置项，
+程序会自动使用菜单导航。
+
+
+═══════════════════════════════════════════════════
+支持的任务类型
+═══════════════════════════════════════════════════
+
+任务代码                         说明
+───────────────────────────────────────────────────
+ops                             运营统计
+ltv                             LTV数据
+first_recharge_return           用户留存率(首充复登)
+first_recharge_recharge         用户留存率(首充复充)
+promotion                       推广渠道统计
+gift_type                       赠送类型统计
+daily_channel                   每日渠道统计
+
+运行示例（多任务用逗号分隔，无空格）：
+  python scripts/main.py --config config.json --tasks ops,ltv,promotion
+
+
+═══════════════════════════════════════════════════
+完整运行示例
+═══════════════════════════════════════════════════
+
+# 使用默认配置运行单个任务
+python scripts/main.py --config config.json --tasks ops
+
+# 使用默认配置运行多个任务
+python scripts/main.py --config config.json --tasks ops,ltv,promotion
+
+# 使用网站B配置运行
+python scripts/main.py --config config_siteB.json --tasks ops,ltv
+
+# 无头模式运行（不显示浏览器）
+python scripts/main.py --config config.json --tasks ops --headless
+
+# 所有任务
+python scripts/main.py --config config.json --tasks ops,ltv,first_recharge_return,first_recharge_recharge,promotion,gift_type,daily_channel
+
+
+═══════════════════════════════════════════════════
+故障排查
+═══════════════════════════════════════════════════
+
+问题：找不到导出按钮
+解决：检查 buttons.export_any_regex 是否包含按钮文本
+
+问题：菜单点击失败
+解决：查看 _shots 文件夹中的截图，确认菜单名称是否正确
+
+问题：平台选择失败
+解决：确认 manual_platform_targets 中的文本与下拉框选项一致
+
+问题：JSON 格式错误
+解决：使用在线 JSON 验证工具检查语法
+      https://jsonlint.com/
+
+
+═══════════════════════════════════════════════════
+✨ 容错机制说明（新功能）
+═══════════════════════════════════════════════════
+
+自动容错功能
+────────────────────────────────────────────────────
+程序会在以下情况自动跳过，继续执行：
+
+  ✓ 某个月份没有数据（如新网站无上月数据）
+  ✓ 某个平台导出失败
+  ✓ 某个导出按钮失败
+  ✓ 日期选择失败
+
+示例场景：
+────────────────────────────────────────────────────
+  平台1 → 本月✓ 上月✓
+  平台2 → 本月✓ 上月✗（自动跳过）
+  平台3 → 本月✓ 上月✓
+  ... 继续执行所有平台
+
+日志输出：
+  [DL] download_平台1_本月_2025-10-22.csv
+  [DL] download_平台1_上月_2025-10-22.csv
+  [DL] download_平台2_本月_2025-10-22.csv
+  [SKIP] download_平台2 上月 无文件/空结果，已跳过。
+  [DL] download_平台3_本月_2025-10-22.csv
+  [DL] download_平台3_上月_2025-10-22.csv
+
+优势：
+  • 无需人工干预
+  • 最大化数据采集成功率
+  • 一个失败不影响其他数据
+
+详细说明：容错机制说明.txt
+
+
+═══════════════════════════════════════════════════
+更多帮助
+═══════════════════════════════════════════════════
+
+详细文档：README_CONFIG.md
+配置模板：config_template.json
+示例配置：config_site2_example.json
+容错说明：容错机制说明.txt
+平台配置：平台配置对比说明.txt
+
+═══════════════════════════════════════════════════
+
+
